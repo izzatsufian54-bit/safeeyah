@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maaf Baby Safeeyah ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff758c,#ff7eb3);
+      overflow:hidden;
+      padding:20px;
+    }
+
+    /* 🌸 FLOWERS */
+    .flower{
+      position:absolute;
+      top:-10%;
+      font-size:20px;
+      animation:fall linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes fall{
+      0%{transform:translateY(-10vh) rotate(0deg);}
+      100%{transform:translateY(110vh) rotate(360deg);}
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(10px);
+      border-radius:25px;
+      padding:30px;
+      text-align:center;
+      color:white;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      z-index:2;
+    }
+
+    .heart{
+      font-size:60px;
+      animation:beat 1s infinite;
+    }
+
+    @keyframes beat{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.2);}
+      100%{transform:scale(1);}
+    }
+
+    h1{
+      margin:10px 0;
+    }
+
+    p{
+      line-height:1.8;
+      font-size:1rem;
+    }
+
+    button{
+      margin-top:20px;
+      padding:12px 22px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      color:#ff4f81;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      background:#ffe5ee;
+    }
+
+    #msg{
+      margin-top:15px;
+      opacity:0;
+      transition:0.5s;
+    }
+
+    #msg.show{
+      opacity:1;
+    }
+
+    @media(max-width:480px){
+      h1{font-size:1.3rem;}
+      p{font-size:0.95rem;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🌸 FLOWER SCRIPT -->
+  <script>
+    const flowers = ["🌸","🌷","💮","🌺","💖"];
+
+    function createFlower(){
+      const f = document.createElement("div");
+      f.classList.add("flower");
+      f.innerText = flowers[Math.floor(Math.random()*flowers.length)];
+
+      f.style.left = Math.random()*100 + "vw";
+      f.style.fontSize = (Math.random()*20 + 10) + "px";
+      f.style.animationDuration = (Math.random()*5 + 5) + "s";
+
+      document.body.appendChild(f);
+
+      setTimeout(()=>{ f.remove(); },10000);
+    }
+
+    setInterval(createFlower,300);
+  </script>
+
+  <div class="card">
+
+    <div class="heart">💖</div>
+
+    <h1>Untuk Baby Safeeyah</h1>
+
+    <p>
+      sayang… saya mintak maaf sebab buat baby sedih 🥺<br><br>
+
+      saya tahu saya banyak silap, tapi saya betul-betul sayang baby.<br>
+      saya nak ada dengan baby 💖<br><br>
+
+      saya harap baby boleh maafkan saya :)
+    </p>
+
+    <button onclick="forgive()">Maafkan Saya 🥺</button>
+
+    <div id="msg">
+      terima kasih baby… saya sayang baby sangat ❤️
+    </div>
+
+  </div>
+
+  <script>
+    function forgive(){
+      document.getElementById("msg").classList.add("show");
+    }
+  </script>
+
+</body>
+</html>
